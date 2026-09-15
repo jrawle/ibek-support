@@ -6,7 +6,7 @@ on:
 
 jobs:
   check-generate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -24,7 +24,7 @@ jobs:
   # Generate the build matrix from build-groups.yml + auto-discovered modules
   generate-matrix:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       matrix: ${{ steps.matrix.outputs.matrix }}
     steps:
@@ -55,7 +55,7 @@ jobs:
       max-parallel: 10
       matrix: ${{ fromJson(needs.generate-matrix.outputs.matrix) }}
 
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     name: "build-${{ matrix.group }}"
 
     steps:
@@ -103,7 +103,7 @@ jobs:
             ioc-adsimdetector,
           ]
         include:
-          - os: ubuntu-latest
+          - os: ubuntu-24.04
             epics-target: linux-x86_64
             extension: ""
             platform: linux/amd64
