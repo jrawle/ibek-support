@@ -4,7 +4,7 @@ module: ADSimDetector
 
 entity_models:
   - name: simDetector
-    description: Creates a simulation detector
+    description: Creates a simulation detector with customisation
     parameters:
       P:
         type: str
